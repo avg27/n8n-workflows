@@ -1,0 +1,16 @@
+name: CI
+
+on: [pull_request, push]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: JSON 문법 확인
+        run: for f in workflows/*.json; do [ -e "$f" ] || exit 0; jq empty "$f"; done
+      - name: 비밀값 검사
+        run: ./scripts/check-secrets.sh
